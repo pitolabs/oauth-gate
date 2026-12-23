@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title">
+<title id="title">OAuth Gate: local sign-in for Caddy and OAuth2 Proxy</title>
+<defs><linearGradient id="bg"><stop stop-color="#101b35"/><stop offset="1" stop-color="#152e40"/></linearGradient><linearGradient id="line"><stop stop-color="#50d9c2"/><stop offset="1" stop-color="#9baaff"/></linearGradient><marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3L0 6Z" fill="#60dccd"/></marker></defs>
+<rect width="960" height="300" rx="25" fill="url(#bg)"/>
+<g font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" fill="#f2f7ff">
+<text x="44" y="60" font-size="34" font-weight="bold">OAuth Gate</text><text x="44" y="90" font-size="17">One login policy. Independent sessions for every site.</text><rect x="44" y="107" width="180" height="4" rx="2" fill="url(#line)"/>
+<g fill="#1e3852" stroke="#406681"><rect x="44" y="141" width="182" height="80" rx="13"/><rect x="274" y="141" width="182" height="80" rx="13"/><rect x="504" y="141" width="182" height="80" rx="13"/><rect x="734" y="141" width="182" height="80" rx="13"/></g>
+<g stroke="#60dccd" stroke-width="2" marker-end="url(#tip)"><path d="M232 181h34"/><path d="M462 181h34"/><path d="M692 181h34"/></g>
+<g text-anchor="middle"><g font-size="19" font-weight="bold"><text x="135" y="175">Browser</text><text x="365" y="175">Caddy</text><text x="595" y="175">OAuth2 Proxy</text><text x="825" y="175">Application</text></g><g font-size="15" fill="#bbcedf"><text x="135" y="200">Open a page</text><text x="365" y="200">Protect the route</text><text x="595" y="200">Check the session</text><text x="825" y="200">Receive the request</text></g></g><text x="44" y="266" font-size="15" fill="#bbcedf">Pinned images and configuration. No central login service.</text></g></svg>

@@ -1,0 +1,26 @@
+services:
+  caddy:
+    extends: { file: ../gate/compose.yml, service: caddy }
+    ports: ["127.0.0.1::8080"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../gate/oauth.caddy:/etc/caddy/oauth-gate/oauth.caddy:ro
+    networks:
+      default: { ipv4_address: 192.0.2.10 }
+  oauth2-proxy:
+    extends: { file: ../gate/compose.yml, service: oauth2-proxy }
+    environment:
+      OAUTH2_PROXY_PROVIDER: google
+      OAUTH2_PROXY_TRUSTED_PROXY_IPS: 192.0.2.10/32
+      OAUTH2_PROXY_REDIRECT_URL: https://app.example.org/oauth2/callback
+      OAUTH2_PROXY_COOKIE_NAME: _example
+      OAUTH2_PROXY_COOKIE_SECRET: ${TEST_COOKIE_SECRET:?run test/gate.sh}
+      OAUTH2_PROXY_CLIENT_ID: example
+      OAUTH2_PROXY_CLIENT_SECRET: example
+    volumes:
+      - ../gate/oauth2-proxy.cfg:/etc/oauth2-proxy/oauth2-proxy.cfg:ro
+      - ./allowlist:/etc/oauth2-proxy/allowed-emails:ro
+networks:
+  default:
+    ipam:
+      config: [{ subnet: 192.0.2.0/24 }]

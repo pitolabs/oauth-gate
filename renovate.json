@@ -1,0 +1,11 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["local>pitolabs/renovate-config", "local>pitolabs/renovate-config:automerge", "local>pitolabs/renovate-config:security-only"],
+	"packageRules": [
+		{
+			"description": "Quay does not always publish release timestamps for OAuth2 Proxy.",
+			"matchDepNames": ["quay.io/oauth2-proxy/oauth2-proxy"],
+			"minimumReleaseAgeBehaviour": "timestamp-optional"
+		}
+	]
+}

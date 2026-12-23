@@ -1,0 +1,56 @@
+{
+	admin off
+}
+
+import oauth-gate/oauth.caddy
+
+:8080 {
+	import oauth_endpoints oauth2-proxy:4180
+	handle /health {
+		respond 200
+	}
+	handle /session {
+		route {
+			import oauth_session oauth2-proxy:4180 /oauth2/auth https://{host}{uri}
+			respond "private"
+		}
+	}
+	handle /identity {
+		route {
+			import oauth_required localhost:9090 /oauth2/auth?allowed_emails=alex%40example.org {uri}
+			respond "{header.X-Auth-Request-Email}"
+		}
+	}
+	handle /anonymous {
+		route {
+			import oauth_session localhost:9090 /oauth2/auth /anonymous
+			respond "user:{header.X-Auth-Request-Email}"
+		}
+	}
+	handle {
+		route {
+			import oauth_required oauth2-proxy:4180 /oauth2/auth https://{host}{uri}
+			respond "private"
+		}
+	}
+}
+
+# Exercise identity propagation and the 403 path without a live provider.
+:9090 {
+	@spoofed header X-Auth-Request-Email *
+	respond @spoofed 400
+	@allowed {
+		header Cookie test=allowed
+		query allowed_emails=alex@example.org
+	}
+	handle @allowed {
+		header X-Auth-Request-Email alex@example.org
+		respond 202
+	}
+	handle /oauth2/auth {
+		@session header Cookie test=session
+		header X-Auth-Request-Email session@example.org
+		respond @session 202
+		respond 403
+	}
+}

@@ -1,0 +1,41 @@
+# Inside a site, next to the application's handle blocks. Argument: OAuth2 Proxy upstream.
+(oauth_endpoints) {
+	handle /oauth2/* {
+		reverse_proxy {args[0]}
+	}
+}
+
+# Only a navigation (or a legacy client without Fetch Metadata) starts a sign-in.
+# An authenticated user refused by an allowlist keeps the proxy's 403.
+(oauth_challenge) {
+	@unauth status 401
+	handle_response @unauth {
+		route {
+			@background {
+				header Sec-Fetch-Mode *
+				not header Sec-Fetch-Mode navigate
+			}
+			respond @background 401
+			redir * /oauth2/start?rd={args[0]}
+		}
+	}
+}
+
+# Inside a route, before reverse_proxy. Arguments: upstream, auth URI, return URL.
+(oauth_required) {
+	request_header -X-Auth-Request-Email
+	forward_auth {args[0]} {
+		uri {args[1]}
+		copy_headers X-Auth-Request-Email
+		import oauth_challenge {args[2]}
+	}
+}
+
+# Session gate for applications that must not receive the login identity.
+(oauth_session) {
+	request_header -X-Auth-Request-Email
+	forward_auth {args[0]} {
+		uri {args[1]}
+		import oauth_challenge {args[2]}
+	}
+}
